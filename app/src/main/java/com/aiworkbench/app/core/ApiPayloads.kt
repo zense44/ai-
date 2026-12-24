@@ -11,7 +11,7 @@ import java.util.Locale
  */
 object ApiPayloads {
     const val DEFAULT_MAX_OUTPUT_TOKENS = 2048
-    const val TEST_MAX_OUTPUT_TOKENS = 32
+    const val TEST_MAX_OUTPUT_TOKENS = 1024
     const val DEFAULT_TEMPERATURE = 0.7
     const val TEST_PROMPT = "연결 테스트입니다. '연결됨'이라고만 짧게 답하세요."
 

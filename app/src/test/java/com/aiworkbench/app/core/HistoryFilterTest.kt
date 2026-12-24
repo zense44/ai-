@@ -10,7 +10,7 @@ class HistoryFilterTest {
         id = "chat_old",
         title = "점심 메뉴 추천",
         providerId = AiProvider.GEMINI.id,
-        model = "gemini-2.5-flash",
+        model = "gemini-3.8-flash",
         messages = listOf(ChatMessage(id = "m", role = ChatTurn.ROLE_USER, text = "점심 뭐 먹지")),
         createdAt = 1000L,
         updatedAt = 1000L,

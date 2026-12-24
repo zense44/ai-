@@ -1,6 +1,6 @@
 # AI 작업실 (AI Workbench)
 
-진우님 전용 독립 Android 앱 · `com.aiworkbench.app` · `versionCode 1` · `versionName 1.0.0`
+진우님 전용 독립 Android 앱 · `com.aiworkbench.app` · `versionCode 2` · `versionName 1.0.1`
 
 Gemini · ChatGPT · Claude의 **실제 공식 로고 아이콘**과 각 사의 실제 REST API를 사용해
 세 AI를 한곳에서 비교 · 분업 · 대화시키는 작업실 앱입니다.
@@ -18,7 +18,7 @@ Gemini · ChatGPT · Claude의 **실제 공식 로고 아이콘**과 각 사의 
 | 설정 탭 | AI별 API 키 입력(마스킹/보기 토글, Android Keystore AES-256-GCM 암호화 저장), AI별 연결 테스트(실제 HTTP 요청), 모델 버전 선택 칩 + 직접 입력, 테마 스위치(프리미엄 다크 ↔ 파스텔 핑크 다크), 스와이프 뒤로가기 토글, 기록 전체 삭제 |
 | 스와이프 뒤로가기 | **아이폰식 왼쪽 끝 스와이프 뒤로가기**. 화면 왼쪽 끝 28dp 안에서 오른쪽으로 드래그하면 화면이 손가락을 따라 밀리다가 너비 30% 이상 또는 빠른 플릭(≥700dp/s, ≥16dp 이동)이면 뒤로 한 칸 이동. 상단 뒤로가기 버튼·시스템 뒤로가기(Predictive Back 포함)와 함께 동작 |
 
-기본 모델: Gemini `gemini-2.5-flash` / `gemini-2.5-pro` / `gemini-4-hydrogen`,
+기본 모델: Gemini `gemini-3.8-flash` / `gemini-helium` / `gemini-4-hydrogen` / `gemini-3.5-flash-lite`,
 OpenAI `gpt-4o-mini` / `gpt-4o` / `o3-mini`,
 Claude `claude-sonnet-4-5` / `claude-3-7-sonnet-latest` / `claude-3-5-haiku-latest` (모두 직접 입력 가능).
 
@@ -38,7 +38,7 @@ Claude `claude-sonnet-4-5` / `claude-3-7-sonnet-latest` / `claude-3-5-haiku-late
 ## 빌드 · 테스트
 
 ```bash
-# 단위 테스트 65개 + debug APK
+# 단위 테스트 67개 + debug APK
 ./gradlew :app:testDebugUnitTest :app:assembleDebug
 ```
 
@@ -64,7 +64,7 @@ app/src/main/java/com/aiworkbench/app/
              MainScreen, WorkbenchTab, ChatScreen, CompareScreen, DivisionScreen,
              LibraryTab/LibraryDetailScreen, TemplatesTab/TemplateEditScreen, SettingsTab, RecordViews
   util/      클립보드·공유
-app/src/test/java/com/aiworkbench/app/core/   JUnit 단위 테스트 8개 클래스 / 65개 테스트
+app/src/test/java/com/aiworkbench/app/core/   JUnit 단위 테스트 8개 클래스 / 67개 테스트
 ```
 
 ## 개인정보 · 보안

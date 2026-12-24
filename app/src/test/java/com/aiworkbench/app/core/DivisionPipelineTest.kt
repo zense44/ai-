@@ -111,7 +111,7 @@ class DivisionPipelineTest {
     @Test
     fun assembleReportIncludesHeadingsAndStatuses() {
         val stages = listOf(
-            DivisionStageResult(1, "조사", "gemini", "gemini-2.5-flash", DivisionStageStatus.DONE.id, text = "조사 내용"),
+            DivisionStageResult(1, "조사", "gemini", "gemini-3.8-flash", DivisionStageStatus.DONE.id, text = "조사 내용"),
             DivisionStageResult(2, "검증·리스크", "claude", "claude-sonnet-4-5", DivisionStageStatus.FAILED.id, error = "HTTP 429"),
             DivisionStageResult(3, "정리·최종안", "chatgpt", "gpt-4o", DivisionStageStatus.SKIPPED.id, note = "키 없음"),
         )

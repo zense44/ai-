@@ -12,7 +12,7 @@ class HistoryCodecTest {
         id = "chat_1",
         title = "오늘 할 일 정리",
         providerId = AiProvider.GEMINI.id,
-        model = "gemini-2.5-flash",
+        model = "gemini-3.8-flash",
         messages = listOf(
             ChatMessage(id = "m1", role = ChatTurn.ROLE_USER, text = "오늘 할 일 정리해 줘", timestamp = 1000L),
             ChatMessage(
@@ -20,7 +20,7 @@ class HistoryCodecTest {
                 role = ChatTurn.ROLE_ASSISTANT,
                 text = "1. 장보기\n2. \"회의\" 준비 👍",
                 providerId = AiProvider.GEMINI.id,
-                model = "gemini-2.5-flash",
+                model = "gemini-3.8-flash",
                 timestamp = 2000L,
                 latencyMs = 1234L,
             ),
@@ -29,7 +29,7 @@ class HistoryCodecTest {
                 role = ChatTurn.ROLE_ASSISTANT,
                 text = "",
                 providerId = AiProvider.GEMINI.id,
-                model = "gemini-2.5-flash",
+                model = "gemini-3.8-flash",
                 timestamp = 3000L,
                 failed = true,
                 error = "HTTP 429 사용 한도",
@@ -46,7 +46,7 @@ class HistoryCodecTest {
         entries = listOf(
             CompareEntry(
                 providerId = AiProvider.GEMINI.id,
-                model = "gemini-2.5-flash",
+                model = "gemini-3.8-flash",
                 ok = true,
                 text = "다낭 직항이 저렴해요",
                 latencyMs = 900L,
@@ -68,7 +68,7 @@ class HistoryCodecTest {
         id = "division_1",
         topic = "주말 제주도 여행 계획",
         stages = listOf(
-            DivisionStageResult(1, "조사", AiProvider.GEMINI.id, "gemini-2.5-flash", DivisionStageStatus.DONE.id, text = "조사", latencyMs = 800L),
+            DivisionStageResult(1, "조사", AiProvider.GEMINI.id, "gemini-3.8-flash", DivisionStageStatus.DONE.id, text = "조사", latencyMs = 800L),
             DivisionStageResult(2, "검증·리스크", AiProvider.CLAUDE.id, "claude-sonnet-4-5", DivisionStageStatus.SKIPPED.id, note = "키 없음"),
             DivisionStageResult(3, "정리·최종안", AiProvider.CHATGPT.id, "gpt-4o", DivisionStageStatus.FAILED.id, error = "timeout"),
         ),

@@ -113,6 +113,22 @@ class ApiPayloadsTest {
     }
 
     @Test
+    fun geminiProvider_defaultModelAndChipsUseCurrentModels() {
+        assertEquals("gemini-3.8-flash", AiProvider.GEMINI.defaultModel)
+        assertEquals(
+            listOf("gemini-3.8-flash", "gemini-helium", "gemini-4-hydrogen", "gemini-3.5-flash-lite"),
+            AiProvider.GEMINI.modelChips,
+        )
+        assertFalse(AiProvider.GEMINI.modelChips.any { it.startsWith("gemini-2.5") })
+    }
+
+    @Test
+    fun testConnectionTokenBudgetAllowsThinkingModels() {
+        assertEquals(1024, ApiPayloads.TEST_MAX_OUTPUT_TOKENS)
+        assertTrue(ApiPayloads.TEST_MAX_OUTPUT_TOKENS > 32)
+    }
+
+    @Test
     fun builders_escapeQuotesAndNewlinesInUserText() {
         val tricky = "그는 \"좋아\"라고 말했다\n둘째 줄 \\ 백슬래시"
         val gemini = parse(ApiPayloads.geminiBody(listOf(ChatTurn.user(tricky))))
